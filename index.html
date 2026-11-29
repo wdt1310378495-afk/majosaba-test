@@ -149,18 +149,50 @@ h1:after{
   .title-caption{font-size:8px;letter-spacing:.2em}
 }
 
+
+/* Typography cleanup: modern sans-serif body, decorative title only */
+body,.option,.btn,.intro,.question,.result-desc,.stat span{
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+}
+.top{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:11px;letter-spacing:2px}
+.eyebrow{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:11px;letter-spacing:.28em}
+.title-stage h1{
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  font-weight:800;letter-spacing:.3em;
+  -webkit-text-stroke:.4px #f4dce8;
+}
+.title-stage h1:after{content:"";display:none}
+.title-caption{display:none}
+.title-stage .subtitle{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-weight:400}
+.intro{font-size:14px;line-height:2.05}
+.note,.footer,.small,.qmeta,.result-kicker,.stat b{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.question{font-weight:600}
+.option{font-size:15px}
+.result-name{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-weight:800}
+.result-sub{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.qmeta{letter-spacing:1px}
+.result-kicker{letter-spacing:.22em}
+.title-stage{padding-top:27px;padding-bottom:22px}
+.title-stage .eyebrow{letter-spacing:.25em}
+.title-stage h1{margin:20px 0 16px}
+.title-stage .subtitle{letter-spacing:.25em}
+@media(max-width:560px){
+  .title-stage h1{letter-spacing:.18em}
+  .title-stage .subtitle{letter-spacing:.16em}
+}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span>PERSONALITY ARCHIVE / 013</span><span class="seal">秘密记录</span></div>
+  <div class="top"><span>人格档案 · 013</span><span class="seal">秘密记录</span></div>
   <main>
     <section id="home">
       <div class="title-stage">
-        <div class="eyebrow">THE WITCH'S VERDICT · PERSONALITY TEST</div>
+        <div class="eyebrow">魔女裁决 · 人格测试</div>
         <h1>魔女裁决</h1>
         <div class="subtitle">十三种灵魂 · 一份人格侧写</div>
-        <div class="title-caption">MAJO SAIBAN　/　PERSONALITY ARCHIVE</div>
+        
       </div>
       <div class="rule"></div>
       <div class="panel">
@@ -173,7 +205,7 @@ h1:after{
     <section id="quiz" class="hidden">
       <div class="progressline"><div class="progressfill" id="progress"></div></div>
       <div class="panel">
-        <div class="qmeta"><span id="qnum">QUESTION 01 / 20</span><span>请选择最接近你的选项</span></div>
+        <div class="qmeta"><span id="qnum">第 1 题 / 共 20 题</span><span>请选择最接近你的选项</span></div>
         <div class="question" id="qtext"></div>
         <div class="options" id="options"></div>
         <div class="nav">
@@ -186,7 +218,7 @@ h1:after{
 
     <section id="result" class="hidden">
       <div class="panel">
-        <div class="result-kicker">FINAL VERDICT / 人格匹配结果</div>
+        <div class="result-kicker">你的测试结果</div>
         <h2 class="result-name" id="rname"></h2>
         <div class="portrait-frame"><img id="rportrait" src="portraits/ema.png" alt="角色立绘"></div>
         <div class="result-sub" id="rsubtitle"></div>
@@ -194,7 +226,7 @@ h1:after{
         <p class="result-desc" id="rdesc"></p>
         <div class="stats" id="traits"></div>
         <div style="max-width:600px;margin:25px auto">
-          <div class="small" style="letter-spacing:2px">MATCH RATE / 相似度</div>
+          <div class="small" style="letter-spacing:2px">人格匹配度</div>
           <div class="match"><i id="matchbar"></i></div>
           <div class="small" id="matchtext"></div>
         </div>
@@ -205,7 +237,7 @@ h1:after{
       </div>
     </section>
   </main>
-  <div class="footer">MAHOU SHOUJO NO MAJO SAIBAN · FAN-MADE PERSONALITY TEST<br>角色名称采用日文原名；题目为原创日常情境。</div>
+  <div class="footer">根据你的选择，寻找与你性格相近的少女。</div>
 </div>
 <script>
 const dims=["共情","秩序","好奇","独立","表达","安全感"];
@@ -337,7 +369,7 @@ const portraitFiles={
 let idx=0,answers=Array(questions.length).fill(null);
 function startQuiz(){document.getElementById('home').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');idx=0;render()}
 function highlightKeywords(value){const terms=['底线','误解','独处','责任','选择','关系','未来','真实','好奇','原则','自由','承诺','情绪','安全感','尊严','热情','陪伴'];const escaped=value.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));const pattern=new RegExp('('+terms.sort((a,b)=>b.length-a.length).join('|')+')','g');return escaped.replace(pattern,'<span class="pink-word">$1</span>')}
-function render(){let q=questions[idx];document.getElementById('qnum').textContent=`QUESTION ${String(idx+1).padStart(2,'0')} / 20`;document.getElementById('qtext').innerHTML=highlightKeywords(q[0]);document.getElementById('progress').style.width=((idx)/questions.length*100)+'%';let box=document.getElementById('options');box.innerHTML='';q[1].forEach((o,i)=>{let b=document.createElement('button');b.className='option'+(answers[idx]===i?' selected':'');b.textContent=String.fromCharCode(65+i)+'　'+o[0];b.onclick=()=>{answers[idx]=i;render()};box.appendChild(b)});document.getElementById('prev').style.visibility=idx===0?'hidden':'visible';document.getElementById('next').disabled=answers[idx]===null;document.getElementById('next').textContent=idx===questions.length-1?'查看裁决':'下一题'}
+function render(){let q=questions[idx];document.getElementById('qnum').textContent=`第 ${idx+1} 题 / 共 20 题`;document.getElementById('qtext').innerHTML=highlightKeywords(q[0]);document.getElementById('progress').style.width=((idx)/questions.length*100)+'%';let box=document.getElementById('options');box.innerHTML='';q[1].forEach((o,i)=>{let b=document.createElement('button');b.className='option'+(answers[idx]===i?' selected':'');b.textContent=String.fromCharCode(65+i)+'　'+o[0];b.onclick=()=>{answers[idx]=i;render()};box.appendChild(b)});document.getElementById('prev').style.visibility=idx===0?'hidden':'visible';document.getElementById('next').disabled=answers[idx]===null;document.getElementById('next').textContent=idx===questions.length-1?'查看裁决':'下一题'}
 function prevQ(){if(idx>0){idx--;render()}}
 function nextQ(){if(answers[idx]===null)return;if(idx<questions.length-1){idx++;render()}else showResult()}
 function similarity(a,b){let dot=0,na=0,nb=0;for(let i=0;i<a.length;i++){dot+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}return dot/(Math.sqrt(na)*Math.sqrt(nb)||1)}
