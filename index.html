@@ -271,6 +271,50 @@ main{margin-top:42px}
  .portrait-frame{border-radius:48% 48% 16px 16px / 24% 24% 10px 10px}
 }
 
+
+/* Inspired by the illustrated courtroom scenes of the original visual novel */
+:root{--ink:#f3e9e6;--muted:#b6a2a1;--pink:#d28ba7;--gold:#c6a17b;--line:#6b4145}
+body{background:radial-gradient(ellipse at 72% 18%,#29466a55,transparent 31%),radial-gradient(ellipse at 17% 72%,#6d273255,transparent 36%),linear-gradient(135deg,#100c13,#1c1018 48%,#09090f);background-attachment:fixed}
+body:before{opacity:.18;background-image:linear-gradient(90deg,transparent 49.7%,#d6b7a50d 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#d6b7a50d 50%,transparent 50.3%);background-size:74px 74px}
+body:after{background:radial-gradient(ellipse at center,transparent 35%,#030207b8 100%);box-shadow:inset 0 0 140px #020106cc}
+.wrap{width:min(1040px,94vw);padding-top:28px}.top{padding-left:4%;color:#b79da0;letter-spacing:3px}main{margin-top:26px}
+.title-stage{max-width:850px;padding:45px 26px 38px;background:radial-gradient(ellipse at 50% 50%,#7b34402a,transparent 66%),linear-gradient(110deg,transparent,#24151b66,transparent)}
+.title-stage:before,.title-stage:after{color:#c7a28c;text-shadow:0 2px 10px #000}
+.title-stage:before{content:"❧";font:42px Georgia,serif;left:2%;top:4%;transform:rotate(-24deg)}
+.title-stage:after{content:"❧";font:42px Georgia,serif;right:2%;top:auto;bottom:0;transform:rotate(154deg)}
+.title-stage .eyebrow{color:#d6a0ae;font-size:11px;letter-spacing:.3em;transform:rotate(-.6deg)}
+.title-stage h1{font-family:"Noto Serif SC","Source Han Serif SC","FangSong",serif;font-weight:900;font-size:clamp(48px,8vw,82px);letter-spacing:.18em;color:#f3e4df;background:none;-webkit-text-fill-color:#f3e4df;-webkit-text-stroke:.5px #e8c9c7;text-shadow:2px 3px 0 #5c2839,0 8px 24px #000b;transform:rotate(-1.2deg)}
+.title-stage .subtitle{color:#d6b7b0;font-size:15px;letter-spacing:.22em;transform:rotate(.5deg)}
+.title-stage + .rule{width:68%;height:2px;margin:12px auto 28px;background:linear-gradient(90deg,transparent,#6b4145 20%,#c6a17b 50%,#6b4145 80%,transparent)}
+.panel{position:relative;overflow:hidden;border:1px solid #70454b;border-radius:44px 12px 38px 16px / 18px 42px 20px 36px;background:radial-gradient(ellipse at 0% 0%,#7b384022,transparent 48%),linear-gradient(135deg,#25141bea,#130e15f5 70%);box-shadow:0 24px 70px #000a,inset 0 1px #f1d9d012}
+.panel:before,.panel:after{content:"❧";width:auto;height:auto;border:0;color:#b58b7c;font:25px Georgia,serif;opacity:.75}
+.panel:before{top:9px;left:16px;transform:rotate(-25deg)}.panel:after{right:16px;bottom:9px;transform:rotate(155deg)}
+#home .panel{max-width:760px;transform:rotate(.25deg);padding:clamp(30px,5vw,58px)}
+#home .intro{color:#f0e2df;font-family:"Noto Serif SC","Source Han Serif SC","FangSong",serif;font-size:16px;line-height:2.15;max-width:620px}
+#home .intro span{color:#e7a6ba!important;text-shadow:0 0 12px #cf799933}
+.btn{border-radius:30px 9px 26px 10px;background:linear-gradient(110deg,#713342,#a85d70);border:1px solid #c18b8c;color:#fff0eb;font-family:"Noto Serif SC","Source Han Serif SC","Microsoft YaHei",serif;font-weight:800;letter-spacing:.25em;box-shadow:0 5px 18px #05020788}
+.btn.secondary{background:#1b1119aa;border-color:#a98278;color:#d8b9a8}
+.note,.footer{color:#a38d91;letter-spacing:.08em}
+.qmeta{color:#d8a4ad}
+.question{font-family:"Noto Serif SC","Source Han Serif SC","Microsoft YaHei",serif;color:#f6e8e5;font-weight:800}
+.option,.option:nth-child(even){border:1px solid #65424b;border-radius:24px 9px 22px 10px;background:linear-gradient(105deg,#281821,#1b151e);font-family:"Noto Serif SC","Source Han Serif SC","Microsoft YaHei",serif;font-weight:700;color:#f0e3e1}
+.option:nth-child(even){transform:translateX(5px)}.option:hover{border-color:#d08b9c;background:linear-gradient(105deg,#3b202d,#211821);transform:translateX(9px)}
+.option.selected{border-color:#d3a276;background:#38232c;box-shadow:inset 4px 0 #c6a17b,0 0 20px #c17b8a20}
+.progressline{height:4px;background:#3c2931}.progressfill{background:linear-gradient(90deg,#9d526d,#d9a9a2,#c6a17b)}
+#quiz .panel,#result .panel{padding:clamp(26px,5vw,50px)}
+.result-kicker{color:#d8a4ad;letter-spacing:.22em}
+.result-name{font-family:"Noto Serif SC","Source Han Serif SC","FangSong",serif;color:#f1d9d8;letter-spacing:.16em;text-shadow:2px 3px 0 #5d2a3a,0 8px 20px #000}
+.portrait-frame{width:min(510px,96%);height:min(68vh,620px);min-height:340px;border:0;border-radius:46% 46% 12px 12px / 18% 18% 8px 8px;background:radial-gradient(ellipse at 50% 55%,#496c9950,transparent 54%),linear-gradient(180deg,#2b2837aa,#160f18 78%);box-shadow:0 0 0 1px #a67c7566,0 20px 45px #0009,inset 0 -35px 45px #08060b}
+.portrait-frame:before,.portrait-frame:after{content:"❧";width:auto;height:auto;border:0;color:#c4a17e;font:30px Georgia,serif}
+.portrait-frame:before{top:8px;left:12px;transform:rotate(-35deg)}.portrait-frame:after{right:12px;bottom:8px;transform:rotate(145deg)}
+.result-sub{color:#e1a2b5;font-weight:800}
+.result-desc{font-family:"Noto Serif SC","Source Han Serif SC","Microsoft YaHei",serif;color:#e9d9d8;font-size:15px;line-height:2.1}
+.stats{gap:15px}.stat{border:1px solid #68444b;border-radius:22px 8px 20px 9px;background:linear-gradient(130deg,#2a1a22,#1a131a)}.stat:nth-child(even){transform:translateY(5px)}
+.stat b{color:#d5a17d}.stat span{color:#eee0df}
+.match{height:6px;background:#39272e;border-radius:8px}.match i{background:linear-gradient(90deg,#9b526d,#d6a17d);border-radius:8px}
+.pink-word{color:#e7a0bd;text-shadow:0 0 10px #d77c9b55}
+@media(max-width:560px){.wrap{width:94vw;padding-top:20px}.title-stage{padding:30px 10px 26px}.title-stage:before{font-size:30px;left:0;top:0}.title-stage:after{font-size:30px;right:0}.title-stage h1{font-size:clamp(39px,11vw,58px);letter-spacing:.13em}.title-stage .subtitle{font-size:12px;letter-spacing:.12em}#home .panel{transform:none;padding:30px 23px}.option:nth-child(even){transform:none}.option:hover{transform:translateX(3px)}.portrait-frame{height:58vh;min-height:300px}.stats{grid-template-columns:1fr}.stat:nth-child(even){transform:none}}
+
 </style>
 </head>
 <body>
