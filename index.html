@@ -114,6 +114,41 @@ h1:after{
 .match i{background:linear-gradient(90deg,#a85f83,#e0a9c5)}
 @media(prefers-reduced-motion:reduce){h1{filter:none}}
 
+
+/* Main title screen: delicate ornamental frame and rose-pink lettering */
+.title-stage{
+  position:relative;text-align:center;
+  padding:34px 22px 25px;margin:0 auto 4px;
+  border-top:1px solid #76506466;border-bottom:1px solid #76506466;
+  background:radial-gradient(ellipse at 50% 48%,#8f49651a 0%,transparent 66%);
+}
+.title-stage:before,.title-stage:after{
+  position:absolute;top:50%;transform:translateY(-50%);
+  color:#c58ba9;font-size:26px;line-height:1;
+  text-shadow:0 0 16px #c66f9b44;
+}
+.title-stage:before{content:"✧";left:2px}
+.title-stage:after{content:"✧";right:2px}
+.title-stage .eyebrow{font-size:9px;letter-spacing:.42em;color:#d69ab8}
+.title-stage h1{font-size:clamp(43px,8vw,72px);letter-spacing:.3em;margin:25px 0 18px;padding-left:.3em}
+.title-stage h1:after{margin-top:15px;font-size:8px;letter-spacing:.58em}
+.title-stage .subtitle{font-size:14px;letter-spacing:.42em;color:#e0b3c7}
+.title-caption{margin-top:19px;color:#92717f;font:9px/1.5 sans-serif;letter-spacing:.34em}
+.title-stage + .rule{margin:27px auto 30px;width:74%;height:1px;background:linear-gradient(90deg,transparent,#a16a80 18%,#c59a79 50%,#a16a80 82%,transparent);opacity:.85}
+#home .panel{max-width:760px;margin:0 auto;background:linear-gradient(145deg,#19141bee,#100d13f5);border-color:#614351}
+#home .intro{max-width:590px;font-size:14px;letter-spacing:.04em}
+#home .intro span{color:#e1a5c1!important}
+#home .btn{min-width:190px;position:relative;letter-spacing:.48em;padding:15px 34px}
+#home .btn:before,#home .btn:after{content:"";position:absolute;top:50%;width:17px;height:1px;background:#e3b4c8;opacity:.7}
+#home .btn:before{left:12px}#home .btn:after{right:12px}
+@media(max-width:560px){
+  .title-stage{padding:29px 16px 22px}
+  .title-stage:before{left:-2px}.title-stage:after{right:-2px}
+  .title-stage h1{font-size:clamp(38px,10vw,54px);letter-spacing:.2em}
+  .title-stage .subtitle{font-size:12px;letter-spacing:.24em}
+  .title-caption{font-size:8px;letter-spacing:.2em}
+}
+
 </style>
 </head>
 <body>
@@ -121,9 +156,12 @@ h1:after{
   <div class="top"><span>PERSONALITY ARCHIVE / 013</span><span class="seal">秘密记录</span></div>
   <main>
     <section id="home">
-      <div class="eyebrow">THE WITCH'S VERDICT · PERSONALITY TEST</div>
-      <h1>魔女裁决</h1>
-      <div class="subtitle">十三种灵魂 · 一份人格侧写</div>
+      <div class="title-stage">
+        <div class="eyebrow">THE WITCH'S VERDICT · PERSONALITY TEST</div>
+        <h1>魔女裁决</h1>
+        <div class="subtitle">十三种灵魂 · 一份人格侧写</div>
+        <div class="title-caption">MAJO SAIBAN　/　PERSONALITY ARCHIVE</div>
+      </div>
       <div class="rule"></div>
       <div class="panel">
         <p class="intro">二十个关于日常选择的问题，将从你的处事方式、人际关系、情绪反应与内在动机出发，寻找与你性格最接近的少女。<br>这里没有标准答案，也不需要刻意表现得更好。<br><span style="color:var(--gold)">请相信第一反应。</span></p>
