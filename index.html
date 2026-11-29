@@ -448,16 +448,16 @@ body:after{z-index:0;background:radial-gradient(ellipse at center,rgba(10,7,13,.
   <main>
     <section id="home">
       <div class="panel">
-        <p class="intro">二十个关于日常选择的问题，将从你的处事方式、人际关系、情绪反应与内在动机出发，寻找与你性格最接近的少女。<br>这里没有标准答案，也不需要刻意表现得更好。<br><span style="color:var(--gold)">请相信第一反应。</span></p>
+        <p class="intro">三十二个关于日常选择的问题，将从你的处事方式、人际关系、情绪反应与内在动机出发，寻找与你性格最接近的少女。<br>这里没有标准答案，也不需要刻意表现得更好。<br><span style="color:var(--gold)">请相信第一反应。</span></p>
         <button class="btn" onclick="startQuiz()">开始测试</button>
-        <div class="note">约需 4–6 分钟 · 共 20 题 · 仅供娱乐与自我观察</div>
+        <div class="note">约需 4–6 分钟 · 共 32 题 · 仅供娱乐与自我观察</div>
       </div>
     </section>
 
     <section id="quiz" class="hidden">
       <div class="progressline"><div class="progressfill" id="progress"></div></div>
       <div class="panel">
-        <div class="qmeta"><span id="qnum">第 1 题 / 共 20 题</span><span>请选择最接近你的选项</span></div>
+        <div class="qmeta"><span id="qnum">第 1 题 / 共 32 题</span><span>请选择最接近你的选项</span></div>
         <div class="question" id="qtext"></div>
         <div class="options" id="options"></div>
         <div class="nav">
@@ -594,6 +594,68 @@ const questions=[
 ["判断是非、守住原则的能力",[0,4,0,1,1,0]],
 ["对世界保持好奇、不断发现新事物的能力",[0,0,4,1,1,0]],
 ["独立选择人生、不被他人左右的能力",[0,1,0,4,0,0]]]]
+
+,["当你发现一条大家都相信的消息可能是错的，你会？",[
+["先找证据核实，不想把未经确认的事当真",[0,3,3,1,0,0]],
+["提醒身边的人，避免更多人受到影响",[3,2,0,0,2,0]],
+["追查消息从哪里来，弄清背后的原因",[0,1,4,1,1,0]],
+["如果与自己无关，就不急着介入",[0,0,0,4,0,1]]]],
+["你在团队里提出的想法被忽略，后来却被别人提出并受到称赞，你更可能？",[
+["直接指出这是自己先前提出的，不愿被抹去",[0,1,0,1,4,0]],
+["在意的不是功劳，而是团队是否把事情做好",[1,4,0,0,0,0]],
+["觉得没必要争，之后把精力放回自己的事",[0,0,0,4,0,1]],
+["表面不说，心里会难受很久，希望有人理解",[3,0,0,0,1,3]]]],
+["当一个熟悉的环境突然变得陌生，你最需要什么？",[
+["一个熟悉的人在身边，让自己慢慢适应",[4,0,0,0,0,4]],
+["明确的规则和安排，知道接下来会发生什么",[0,4,0,0,0,3]],
+["一点时间独自观察，按自己的节奏摸索",[0,1,1,4,0,1]],
+["新的线索和变化，反而会激起探索欲",[0,0,4,1,1,0]]]],
+["如果你必须保守一个重要秘密，最困难的部分是？",[
+["担心秘密会伤害到自己在乎的人",[4,0,0,0,0,2]],
+["需要一直记住细节，不能出现任何疏漏",[0,4,1,0,0,1]],
+["不能向别人解释自己的行为，感到受限制",[0,0,0,4,1,0]],
+["明明知道真相，却无法弄清它的全貌",[0,0,4,1,0,1]]]],
+["面对一个没有标准答案的难题，你通常会？",[
+["先考虑每个人会受到什么影响",[4,0,1,0,0,1]],
+["建立判断标准，再逐步排除不合理的方案",[0,4,1,0,0,0]],
+["尝试不同思路，接受过程中出现意外",[0,0,4,2,0,0]],
+["相信自己的判断，不愿被多数意见牵着走",[0,1,0,4,1,0]]]],
+["当别人误把你的沉默当成同意，你会？",[
+["及时说清自己的真实想法，避免误会扩大",[0,1,0,1,4,0]],
+["先确认对方是否真的需要我的明确答复",[2,2,0,0,1,1]],
+["觉得没必要解释，之后用行动表达立场",[0,0,0,4,0,1]],
+["担心拒绝会让关系变差，犹豫要不要开口",[3,0,0,0,0,4]]]],
+["你更难接受哪一种遗憾？",[
+["曾经有机会帮助重要的人，却没有伸出手",[4,0,0,0,1,0]],
+["因为准备不足，导致本可以避免的失败",[0,4,0,1,0,1]],
+["一直按别人的期待生活，没有尝试真正想做的事",[0,0,2,4,0,0]],
+["明明有话想说，却没有让别人知道真实的自己",[1,0,0,0,4,1]]]],
+["当你察觉自己对某件事产生强烈兴趣，你会？",[
+["立刻投入，边做边学，不想错过热情",[0,0,4,2,1,0]],
+["先了解需要付出的时间和成本，再决定投入多少",[0,4,1,0,0,2]],
+["找志同道合的人一起分享和尝试",[2,0,2,0,4,0]],
+["把它留作自己的小世界，不急着告诉别人",[0,0,1,3,0,2]]]],
+["如果你必须在诚实和维持和气之间做选择，你会？",[
+["坦诚表达，即使短暂地让气氛变僵",[0,1,0,1,4,0]],
+["选择合适的时机和说法，尽量减少伤害",[3,2,0,0,1,0]],
+["只说必要的部分，不主动扩大冲突",[0,2,0,3,0,1]],
+["先维持关系，等对方准备好再谈真相",[3,0,0,0,0,3]]]],
+["当你看到一个人被群体排斥，你更可能？",[
+["主动靠近对方，让他知道有人愿意陪伴",[4,0,0,0,2,0]],
+["弄清事情经过，判断群体排斥是否有理由",[0,4,1,0,0,0]],
+["不盲从群体，按自己的判断与对方相处",[0,1,0,4,1,0]],
+["观察对方真正需要什么，再决定如何帮忙",[2,1,2,0,0,1]]]],
+["你最希望别人理解自己哪一面？",[
+["我看起来坚强，但其实也会在意和受伤",[3,0,0,0,0,3]],
+["我坚持规则，是因为希望事情公平可靠",[0,4,0,1,1,0]],
+["我总在想不同可能，并不是故意不合群",[0,0,4,1,1,0]],
+["我需要自己的空间，并不代表我不在乎别人",[1,0,0,4,0,1]]]],
+["当计划与突发状况发生冲突时，你通常会？",[
+["先照顾受到影响的人，再重新安排计划",[4,1,0,0,0,1]],
+["按事情轻重缓急调整，尽量减少整体损失",[0,4,0,1,0,1]],
+["把变化当成新机会，尝试另一种做法",[0,0,4,2,0,0]],
+["优先守住自己最重要的安排，不轻易让步",[0,1,0,4,1,0]]]]
+
 ];
 const profiles=[
 {name:"桜羽エマ",tag:"温暖而重视连结",v:[3,0,1,0,3,2],desc:"你很在意人与人之间的温度。你愿意主动靠近别人，也希望自己的真诚能得到回应。你有感染身边人的能力，重视陪伴与归属感。",good:"亲切、体贴、愿意付出",challenge:"容易在意他人的态度，有时会把别人的反应看得太重。",detail:"你身上最鲜明的部分，是对关系的投入。你并不只是喜欢热闹，而是希望彼此之间有真实的理解和回应。"},
@@ -621,7 +683,7 @@ const portraitFiles={
 let idx=0,answers=Array(questions.length).fill(null);
 function startQuiz(){document.getElementById('home').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');idx=0;render()}
 function highlightKeywords(value){const terms=['底线','误解','独处','责任','选择','关系','未来','真实','好奇','原则','自由','承诺','情绪','安全感','尊严','热情','陪伴'];const escaped=value.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));const pattern=new RegExp('('+terms.sort((a,b)=>b.length-a.length).join('|')+')','g');return escaped.replace(pattern,'<span class="pink-word">$1</span>')}
-function render(){let q=questions[idx];document.getElementById('qnum').textContent=`第 ${idx+1} 题 / 共 20 题`;document.getElementById('qtext').innerHTML=highlightKeywords(q[0]);document.getElementById('progress').style.width=((idx)/questions.length*100)+'%';let box=document.getElementById('options');box.innerHTML='';q[1].forEach((o,i)=>{let b=document.createElement('button');b.className='option'+(answers[idx]===i?' selected':'');b.textContent=String.fromCharCode(65+i)+'　'+o[0];b.onclick=()=>{answers[idx]=i;render()};box.appendChild(b)});document.getElementById('prev').style.visibility=idx===0?'hidden':'visible';document.getElementById('next').disabled=answers[idx]===null;document.getElementById('next').textContent=idx===questions.length-1?'查看裁决':'下一题'}
+function render(){let q=questions[idx];document.getElementById('qnum').textContent=`第 ${idx+1} 题 / 共 32 题`;document.getElementById('qtext').innerHTML=highlightKeywords(q[0]);document.getElementById('progress').style.width=((idx)/questions.length*100)+'%';let box=document.getElementById('options');box.innerHTML='';q[1].forEach((o,i)=>{let b=document.createElement('button');b.className='option'+(answers[idx]===i?' selected':'');b.textContent=String.fromCharCode(65+i)+'　'+o[0];b.onclick=()=>{answers[idx]=i;render()};box.appendChild(b)});document.getElementById('prev').style.visibility=idx===0?'hidden':'visible';document.getElementById('next').disabled=answers[idx]===null;document.getElementById('next').textContent=idx===questions.length-1?'查看裁决':'下一题'}
 function prevQ(){if(idx>0){idx--;render()}}
 function nextQ(){if(answers[idx]===null)return;if(idx<questions.length-1){idx++;render()}else showResult()}
 function similarity(a,b){let dot=0,na=0,nb=0;for(let i=0;i<a.length;i++){dot+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}return dot/(Math.sqrt(na)*Math.sqrt(nb)||1)}
