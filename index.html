@@ -77,6 +77,43 @@ h1{text-shadow:none;letter-spacing:10px;font-weight:600}
 .footer{letter-spacing:1px;color:#766b70}
 @media(prefers-reduced-motion:reduce){body{animation:none}}
 
+
+/* Rose-pink typography accents inspired by the original game's title treatment */
+h1{
+  font-family:"Yu Mincho","Hiragino Mincho ProN","Songti SC","STSong",serif;
+  font-weight:700;
+  letter-spacing:.22em;
+  color:#e8c4d5;
+  background:linear-gradient(180deg,#fff0f5 8%,#e7b8cf 48%,#b8759a 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 12px #c66f9b30);
+  position:relative;
+}
+h1:after{
+  content:"WITCH'S VERDICT";
+  display:block;margin:12px auto 0;
+  color:#c17d9e;-webkit-text-fill-color:#c17d9e;
+  font:9px/1.2 sans-serif;letter-spacing:.48em;
+  opacity:.8;
+}
+.eyebrow{color:#d18aaa;letter-spacing:.34em}
+.subtitle{color:#d0a1b8}
+.seal{border-color:#98647b;color:#d5a0b9}
+.pink-word{color:#e2a0c0;text-shadow:0 0 12px #c66f9b35}
+.btn:not(.secondary){background:#78445b;border-color:#a96d8c;color:#fff0f5}
+.btn:not(.secondary):hover{background:#92536f}
+.qmeta{color:#d59ab7}
+.question{color:#f0e4e9}
+.option:hover{border-color:#c17d9e}
+.option.selected{border-color:#d49ab6;box-shadow:inset 2px 0 #d49ab6}
+.result-kicker{color:#d49ab6}
+.result-name{font-family:"Yu Mincho","Hiragino Mincho ProN","Songti SC",serif;color:#edc4d8;text-shadow:0 0 18px #bd6d9630;letter-spacing:.18em}
+.result-sub{color:#dc9fbd}
+.stat b{color:#d49ab6}
+.match i{background:linear-gradient(90deg,#a85f83,#e0a9c5)}
+@media(prefers-reduced-motion:reduce){h1{filter:none}}
+
 </style>
 </head>
 <body>
@@ -261,7 +298,8 @@ const portraitFiles={
 };
 let idx=0,answers=Array(questions.length).fill(null);
 function startQuiz(){document.getElementById('home').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');idx=0;render()}
-function render(){let q=questions[idx];document.getElementById('qnum').textContent=`QUESTION ${String(idx+1).padStart(2,'0')} / 20`;document.getElementById('qtext').textContent=q[0];document.getElementById('progress').style.width=((idx)/questions.length*100)+'%';let box=document.getElementById('options');box.innerHTML='';q[1].forEach((o,i)=>{let b=document.createElement('button');b.className='option'+(answers[idx]===i?' selected':'');b.textContent=String.fromCharCode(65+i)+'　'+o[0];b.onclick=()=>{answers[idx]=i;render()};box.appendChild(b)});document.getElementById('prev').style.visibility=idx===0?'hidden':'visible';document.getElementById('next').disabled=answers[idx]===null;document.getElementById('next').textContent=idx===questions.length-1?'查看裁决':'下一题'}
+function highlightKeywords(value){const terms=['底线','误解','独处','责任','选择','关系','未来','真实','好奇','原则','自由','承诺','情绪','安全感','尊严','热情','陪伴'];const escaped=value.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));const pattern=new RegExp('('+terms.sort((a,b)=>b.length-a.length).join('|')+')','g');return escaped.replace(pattern,'<span class="pink-word">$1</span>')}
+function render(){let q=questions[idx];document.getElementById('qnum').textContent=`QUESTION ${String(idx+1).padStart(2,'0')} / 20`;document.getElementById('qtext').innerHTML=highlightKeywords(q[0]);document.getElementById('progress').style.width=((idx)/questions.length*100)+'%';let box=document.getElementById('options');box.innerHTML='';q[1].forEach((o,i)=>{let b=document.createElement('button');b.className='option'+(answers[idx]===i?' selected':'');b.textContent=String.fromCharCode(65+i)+'　'+o[0];b.onclick=()=>{answers[idx]=i;render()};box.appendChild(b)});document.getElementById('prev').style.visibility=idx===0?'hidden':'visible';document.getElementById('next').disabled=answers[idx]===null;document.getElementById('next').textContent=idx===questions.length-1?'查看裁决':'下一题'}
 function prevQ(){if(idx>0){idx--;render()}}
 function nextQ(){if(answers[idx]===null)return;if(idx<questions.length-1){idx++;render()}else showResult()}
 function similarity(a,b){let dot=0,na=0,nb=0;for(let i=0;i<a.length;i++){dot+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}return dot/(Math.sqrt(na)*Math.sqrt(nb)||1)}
