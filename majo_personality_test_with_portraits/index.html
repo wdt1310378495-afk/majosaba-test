@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>魔女裁决｜人格匹配测试</title>
+<style>
+:root{--bg:#09080e;--panel:#15121d;--panel2:#1d1828;--ink:#f1eaf5;--muted:#aaa0b5;--pink:#d58ab7;--gold:#c8a96b;--line:#403247}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#39233d 0%,#17111f 38%,#09080e 78%);color:var(--ink);font-family:"Noto Serif SC","Songti SC",serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(45deg,transparent 48%,#b88aaa 49%,transparent 50%);background-size:38px 38px}
+.wrap{width:min(900px,92vw);margin:0 auto;padding:38px 0 60px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:12px/1.5 sans-serif;letter-spacing:2px}
+.seal{border:1px solid var(--gold);color:var(--gold);padding:7px 12px;letter-spacing:3px}
+main{margin-top:55px}.eyebrow{text-align:center;color:var(--gold);letter-spacing:5px;font:12px sans-serif}
+h1{text-align:center;font-size:clamp(32px,6vw,56px);font-weight:500;letter-spacing:7px;margin:18px 0 12px;text-shadow:0 0 25px #d58ab744}
+.subtitle{text-align:center;color:var(--muted);letter-spacing:3px;font-size:13px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px 0}
+.panel{background:linear-gradient(145deg,#1b1624ee,#100e17f2);border:1px solid var(--line);box-shadow:0 20px 70px #0008;padding:clamp(22px,5vw,48px);position:relative}
+.panel:before,.panel:after{content:"✦";position:absolute;color:var(--gold);font-size:15px}.panel:before{top:12px;left:15px}.panel:after{right:15px;bottom:12px}
+.intro{text-align:center;max-width:620px;margin:auto;color:#d5cbdc;line-height:2;font-size:15px}
+.btn{display:block;margin:30px auto 0;background:linear-gradient(110deg,#9d5b83,#d19ab6);border:0;color:#160f19;padding:14px 38px;letter-spacing:4px;font:600 14px sans-serif;cursor:pointer;transition:.2s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}.btn.secondary{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.note{text-align:center;color:#81778a;font:12px/1.8 sans-serif;margin-top:18px}
+.hidden{display:none!important}
+.progressline{height:3px;background:#34293b;margin:0 0 20px}.progressfill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;color:var(--gold);font:12px sans-serif;letter-spacing:2px}
+.question{font-size:clamp(20px,3.8vw,28px);line-height:1.6;margin:24px 0 28px}
+.options{display:grid;gap:12px}.option{width:100%;text-align:left;background:#211a2a;border:1px solid #48364e;color:var(--ink);padding:17px 18px;font:15px/1.6 "Noto Serif SC","Songti SC",serif;cursor:pointer;transition:.18s}
+.option:hover{border-color:var(--pink);background:#302137;transform:translateX(3px)}.option.selected{border-color:var(--gold);background:#38283a;box-shadow:inset 3px 0 var(--gold)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}.nav .btn{margin:0;min-width:130px}
+.result-kicker{text-align:center;color:var(--gold);letter-spacing:4px;font:12px sans-serif}
+.result-name{text-align:center;font-size:clamp(36px,7vw,58px);letter-spacing:5px;margin:14px 0 6px}
+.result-sub{text-align:center;color:var(--pink);letter-spacing:2px}
+.result-desc{max-width:650px;margin:24px auto;color:#d8cfdf;line-height:2;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:28px 0}.stat{background:#211a2a;padding:14px;border:1px solid #3d3044}.stat b{display:block;color:var(--gold);font:12px sans-serif;letter-spacing:2px;margin-bottom:7px}.stat span{font-size:14px;line-height:1.7}
+.match{height:8px;background:#382b40;margin:12px 0 5px}.match i{display:block;height:100%;background:linear-gradient(90deg,#a35e8a,#d7b77a)}
+.small{font:12px sans-serif;color:var(--muted);text-align:center}.footer{text-align:center;color:#72697a;font:11px/1.8 sans-serif;margin-top:26px}
+@media(max-width:560px){.wrap{padding-top:22px}main{margin-top:38px}.stats{grid-template-columns:1fr}.nav .btn{min-width:0;flex:1;padding:13px 10px}.top{letter-spacing:1px}}
+.portrait-frame{width:min(390px,90%);height:min(62vh,560px);min-height:320px;margin:18px auto 26px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#6d3c6330 0%,#21172920 48%,transparent 72%);border:1px solid #6d526c66;box-shadow:0 0 38px #c17ca51a,inset 0 0 35px #0008}.portrait-frame:before,.portrait-frame:after{content:"✦";position:absolute;color:var(--gold);font-size:18px;z-index:2}.portrait-frame:before{top:12px;left:14px}.portrait-frame:after{right:14px;bottom:12px}.portrait-frame img{height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 22px #0009)}@media(max-width:520px){.portrait-frame{height:58vh;min-height:280px;width:100%}}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>PERSONALITY ARCHIVE / 013</span><span class="seal">秘密记录</span></div>
+  <main>
+    <section id="home">
+      <div class="eyebrow">THE WITCH'S VERDICT · PERSONALITY TEST</div>
+      <h1>魔女裁决</h1>
+      <div class="subtitle">十三种灵魂 · 一份人格侧写</div>
+      <div class="rule"></div>
+      <div class="panel">
+        <p class="intro">十五个关于日常选择的问题，将从你的处事方式、人际关系、情绪反应与内在动机出发，寻找与你性格最接近的少女。<br>这里没有标准答案，也不需要刻意表现得更好。<br><span style="color:var(--gold)">请相信第一反应。</span></p>
+        <button class="btn" onclick="startQuiz()">开始测试</button>
+        <div class="note">约需 3–5 分钟 · 共 15 题 · 仅供娱乐与自我观察</div>
+      </div>
+    </section>
+
+    <section id="quiz" class="hidden">
+      <div class="progressline"><div class="progressfill" id="progress"></div></div>
+      <div class="panel">
+        <div class="qmeta"><span id="qnum">QUESTION 01 / 15</span><span>请选择最接近你的选项</span></div>
+        <div class="question" id="qtext"></div>
+        <div class="options" id="options"></div>
+        <div class="nav">
+          <button class="btn secondary" id="prev" onclick="prevQ()">上一题</button>
+          <button class="btn" id="next" onclick="nextQ()" disabled>下一题</button>
+        </div>
+      </div>
+      <div class="note">答案没有对错，请按真实的自己作答。</div>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="panel">
+        <div class="result-kicker">FINAL VERDICT / 人格匹配结果</div>
+        <h2 class="result-name" id="rname"></h2>
+        <div class="portrait-frame"><img id="rportrait" src="portraits/ema.png" alt="角色立绘"></div>
+        <div class="result-sub" id="rsubtitle"></div>
+        <div class="rule"></div>
+        <p class="result-desc" id="rdesc"></p>
+        <div class="stats" id="traits"></div>
+        <div style="max-width:600px;margin:25px auto">
+          <div class="small" style="letter-spacing:2px">MATCH RATE / 相似度</div>
+          <div class="match"><i id="matchbar"></i></div>
+          <div class="small" id="matchtext"></div>
+        </div>
+        <div class="rule"></div>
+        <p class="result-desc" id="rdetail"></p>
+        <button class="btn" onclick="restart()">重新测试</button>
+        <div class="note">本测试为粉丝向娱乐创作，不代表官方设定或专业心理测评。</div>
+      </div>
+    </section>
+  </main>
+  <div class="footer">MAHOU SHOUJO NO MAJO SAIBAN · FAN-MADE PERSONALITY TEST<br>角色名称采用日文原名；题目为原创日常情境。</div>
+</div>
+<script>
+const dims=["共情","秩序","好奇","独立","表达","安全感"];
+const questions=[
+["朋友突然取消和你的约定，你第一反应更接近？",[
+["先确认对方是不是遇到了什么麻烦",[3,0,0,0,1,2]],
+["有点失望，但会直接说出自己的感受",[2,0,0,0,3,1]],
+["觉得计划被打乱，想知道具体原因",[0,3,1,0,1,1]],
+["无所谓，马上安排自己的其他事情",[0,0,0,3,1,0]]]],
+["在一个新团队里，你通常会？",[
+["主动和大家聊天，让气氛轻松起来",[3,0,0,0,3,1]],
+["先观察规则和分工，再决定怎么参与",[0,3,1,1,0,2]],
+["先找自己感兴趣的事情做，不急着融入",[0,0,2,3,0,0]],
+["安静熟悉环境，和少数人慢慢建立关系",[3,0,0,1,0,3]]]],
+["遇到一个完全陌生、但很有趣的领域，你会？",[
+["立刻尝试，边做边学",[0,0,3,2,1,0]],
+["先做功课，弄清楚基础再开始",[0,3,2,0,0,2]],
+["找个伙伴一起研究，互相交流",[3,1,2,0,2,1]],
+["先放在心里琢磨，等准备好了再行动",[0,1,2,2,0,3]]]],
+["别人当众指出你的错误，你更可能？",[
+["马上解释自己的想法，不想被误会",[1,0,0,1,3,0]],
+["认真判断对方说得有没有道理",[0,3,1,0,0,1]],
+["表面平静，之后自己反复回想",[2,0,0,0,0,3]],
+["不太在意，按自己的节奏调整",[0,0,0,3,1,0]]]],
+["朋友向你倾诉烦恼时，你通常会？",[
+["先听对方说完，让TA感到被理解",[3,0,0,0,1,1]],
+["帮TA梳理问题，提出可执行的办法",[1,3,1,0,1,0]],
+["用轻松的话题或玩笑让TA放松",[2,0,1,0,3,0]],
+["尊重对方空间，等TA需要时再帮忙",[1,0,0,3,0,2]]]],
+["面对一项重要任务，你最自然的做法是？",[
+["列计划、设节点，逐步完成",[0,3,0,1,0,2]],
+["先抓住最有意思的部分，保持热情",[0,0,3,1,2,0]],
+["承担责任，尽量让大家都能顺利完成",[3,2,0,0,2,0]],
+["按自己的方式推进，不喜欢被过度安排",[0,0,1,3,1,0]]]],
+["你最难接受哪种相处方式？",[
+["明明在意却故意冷落、忽视别人",[3,0,0,0,1,2]],
+["没有原则，遇事总是含糊其辞",[0,3,0,0,1,0]],
+["控制欲太强，不给彼此自由",[0,0,0,3,1,0]],
+["表面友好，背后却不真诚",[2,1,0,0,2,1]]]],
+["如果周末突然空出一整天，你更想？",[
+["约朋友见面，分享最近的生活",[3,0,0,0,3,0]],
+["做点一直想尝试的新鲜事",[0,0,3,2,1,0]],
+["独处充电，沉浸在自己的兴趣里",[0,0,1,3,0,3]],
+["整理生活，把拖延的事情处理好",[0,3,0,1,0,2]]]],
+["当团队意见不一致时，你会？",[
+["努力找到大家都能接受的方案",[3,2,0,0,2,0]],
+["坚持自己认为正确的原则",[0,3,0,2,2,0]],
+["提出新思路，打破僵局",[0,0,3,1,2,0]],
+["不愿争执，先听清每个人的理由",[2,1,1,0,0,2]]]],
+["你做决定时，最依赖什么？",[
+["事实、逻辑和清晰的依据",[0,3,1,1,0,1]],
+["自己的直觉与感受",[2,0,1,2,1,1]],
+["重要之人的建议和反馈",[3,1,0,0,1,2]],
+["个人经验，相信自己走过的路",[0,1,0,3,1,0]]]],
+["如果有人误解了你的好意，你更可能？",[
+["主动解释，希望关系恢复如常",[3,0,0,0,3,1]],
+["不强求理解，时间会说明一切",[0,0,0,3,0,1]],
+["有些难过，但不容易开口",[2,0,0,0,0,3]],
+["反思表达方式，下次做得更清楚",[0,3,1,0,1,1]]]],
+["你更希望别人如何评价你？",[
+["温暖、可靠，和我相处很安心",[3,1,0,0,1,1]],
+["有能力、有原则，值得信赖",[0,3,0,1,1,0]],
+["有趣、特别，有自己的想法",[0,0,3,2,2,0]],
+["独立、坚定，不轻易被左右",[0,1,0,3,1,0]]]],
+["当生活进入重复、缺少变化的阶段，你会？",[
+["主动找新爱好或新目标",[0,0,3,2,1,0]],
+["享受稳定，规律让我安心",[0,3,0,0,0,3]],
+["找朋友一起做点不一样的事",[3,0,2,0,3,0]],
+["按自己的节奏生活，不太受影响",[0,0,0,3,0,1]]]],
+["你发现自己和身边大多数人的想法不同，会？",[
+["愿意表达，哪怕需要解释很久",[0,1,1,1,3,0]],
+["先确认自己的判断，再决定是否坚持",[0,3,1,2,0,0]],
+["不介意不同，保留自己的小世界",[0,0,1,3,0,2]],
+["担心产生隔阂，尝试理解彼此",[3,1,0,0,1,2]]]],
+["回顾过去一段时间，你最希望自己有所成长的是？",[
+["更勇敢地表达真实情绪",[2,0,0,0,3,0]],
+["更有条理、更能坚持目标",[0,3,0,1,0,1]],
+["更敢于探索，不被顾虑限制",[0,0,3,2,1,0]],
+["更相信自己，也更能接纳自己",[1,0,0,2,0,3]]]]
+];
+const profiles=[
+{name:"桜羽エマ",tag:"温暖而重视连结",v:[3,0,1,0,3,2],desc:"你很在意人与人之间的温度。你愿意主动靠近别人，也希望自己的真诚能得到回应。你有感染身边人的能力，重视陪伴与归属感。",good:"亲切、体贴、愿意付出",challenge:"容易在意他人的态度，有时会把别人的反应看得太重。",detail:"你身上最鲜明的部分，是对关系的投入。你并不只是喜欢热闹，而是希望彼此之间有真实的理解和回应。"},
+{name:"二階堂ヒロ",tag:"认真而有原则",v:[1,3,0,2,1,1],desc:"你做事讲究标准与责任。面对问题时，你希望先弄清对错，再采取行动。你重视承诺，也希望自己成为值得信赖的人。",good:"自律、可靠、判断清晰",challenge:"有时容易对自己或他人要求过高，不太容易容忍模糊地带。",detail:"你倾向于用明确的原则整理复杂局面。对你而言，认真不是为了表现，而是因为你觉得事情值得被好好对待。"},
+{name:"夏目アンアン",tag:"安静而有自己的世界",v:[1,1,2,3,0,3],desc:"你更习惯在自己的节奏里观察和思考。你未必急着表达，但内心有丰富的感受与想象。独处能让你恢复能量。",good:"细腻、专注、想象力丰富",challenge:"有时不容易主动表达需求，容易让别人猜不透你的想法。",detail:"你不需要时时处于人群中心，也能拥有充实的内在生活。你重视安全的空间，并会用自己的方式理解世界。"},
+{name:"城ケ崎ノア",tag:"松弛而富有创造力",v:[1,0,3,3,1,0],desc:"你对新鲜事物保持开放，拥有自己的审美与节奏。你不太愿意被固定框架限制，常常能从不同角度看待问题。",good:"创造力、开放、洒脱",challenge:"有时容易显得随性，未必总能让别人理解你的思路。",detail:"你更愿意按自己的感受探索世界。对你来说，生活不只是完成任务，也应该保留想象、实验和惊喜。"},
+{name:"蓮見レイア",tag:"有担当的守护者",v:[3,3,0,1,2,1],desc:"你习惯在关键时刻站出来，也会自然地留意身边人的状态。你希望自己有能力承担责任，让事情朝更好的方向发展。",good:"责任感、执行力、保护欲",challenge:"容易把责任揽得太多，不习惯向别人求助。",detail:"你对自己的要求往往不低。你希望别人可以依靠自己，但也要记得，可靠并不意味着所有事情都必须独自承担。"},
+{name:"佐伯ミリア",tag:"温柔而敏感",v:[3,0,0,0,1,3],desc:"你很容易察觉他人的情绪，也不太愿意给别人添麻烦。你的温柔不一定张扬，却常常体现在细小的关心里。",good:"善良、共情、体察细节",challenge:"容易把不舒服藏起来，有时会低估自己的能力。",detail:"你对周围人的感受很敏锐，也希望被温柔对待。慢慢建立自信、坦率表达自己的需要，会让你更自在。"},
+{name:"宝生マーゴ",tag:"圆融而保持距离",v:[0,1,1,3,2,1],desc:"你擅长观察人与人之间的互动，也懂得保留自己的空间。你不一定会把所有想法都说出来，通常会先判断情境再行动。",good:"机敏、灵活、善于观察",challenge:"有时保护自己过度，可能让真正想靠近你的人感到距离。",detail:"你知道人与人相处需要分寸。你可以友善，也可以独立；真正重要的是找到值得你放下戒备的关系。"},
+{name:"黒部ナノカ",tag:"独立而有边界感",v:[0,1,1,3,0,2],desc:"你不喜欢被强迫，也很看重个人边界。比起热闹的社交，你更愿意把精力放在自己认定的事情上。",good:"独立、坚定、边界清晰",challenge:"有时容易把距离感表现得太强，不容易让别人走近。",detail:"你有自己的判断和坚持，不会轻易随波逐流。你需要的不是迎合所有人，而是在保持自我的同时，允许少数值得信任的人靠近。"},
+{name:"紫藤アリサ",tag:"外硬内热的直率派",v:[1,1,0,3,3,0],desc:"你不喜欢拐弯抹角，情绪和态度往往比较直接。你重视真实，不愿为了讨好别人而完全改变自己。",good:"坦率、有行动力、不虚伪",challenge:"表达太直接时容易让人误会，也可能忽略自己内心的脆弱。",detail:"你的强硬可能是一种保护自己的方式。真正的坚定不仅是敢于反驳，也包括愿意正视自己的感受。"},
+{name:"橘シェリー",tag:"好奇心旺盛的探索者",v:[0,0,3,2,3,0],desc:"你对有趣的事物很难视而不见，喜欢追问、尝试和探索。你不太满足于别人给出的标准答案，更愿意亲自体验。",good:"好奇、主动、反应灵活",challenge:"容易被新鲜感吸引，偶尔会忽略长期投入和他人的感受。",detail:"你有很强的探索欲，生活在你眼里总有值得发现的角落。若能在好奇之外多一点耐心，你的想法会更容易落地。"},
+{name:"遠野ハンナ",tag:"自尊心强的理想主义者",v:[1,2,1,2,2,1],desc:"你在意自己的形象与尊严，也希望生活拥有某种秩序和品质。你有理想中的标准，并愿意努力靠近它。",good:"自尊、自我要求、审美与追求",challenge:"有时容易在意外界评价，或不愿轻易展露不完美的一面。",detail:"你希望自己以体面的方式面对世界。真正的自信并不是永远无懈可击，而是即使不完美，也依然认可自己的价值。"},
+{name:"沢渡ココ",tag:"表现力强、情绪鲜明",v:[1,0,2,1,3,1],desc:"你有鲜明的表达欲和个人风格，容易把热情传递给周围的人。你在意自己的兴趣，也希望自己的声音被听见。",good:"感染力、表现力、热情",challenge:"情绪起伏或外界反馈有时会影响状态。",detail:"你既有活跃的一面，也有自己的敏感和坚持。找到不依赖外界评价的稳定感，会让你的光芒更持久。"},
+{name:"氷上メルル",tag:"细腻谨慎的观察者",v:[3,0,0,0,0,3],desc:"你对环境和他人的变化很敏感，做决定前会考虑许多可能性。你谨慎并非冷漠，而是希望尽量避免伤害和失误。",good:"细心、敏锐、谨慎",challenge:"容易过度担心，还没行动就先设想许多困难。",detail:"你能注意到别人忽略的小细节，也很在乎关系中的安全感。试着给自己一点试错空间，你会发现自己比想象中更有力量。"}
+];
+// 13 official profiles include all named heroines; vector descriptions are playful fan interpretations.
+const portraitFiles={
+"桜羽エマ":"ema.png","二階堂ヒロ":"hiro.png","夏目アンアン":"anan.png",
+"城ケ崎ノア":"noah.png","蓮見レイア":"leia.png","佐伯ミリア":"miria.png",
+"宝生マーゴ":"margo.png","黒部ナノカ":"nanoka.png","紫藤アリサ":"alisa.png",
+"橘シェリー":"sherry.png","遠野ハンナ":"hanna.png","沢渡ココ":"coco.png",
+"氷上メルル":"meruru.png"
+};
+let idx=0,answers=Array(questions.length).fill(null);
+function startQuiz(){document.getElementById('home').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');idx=0;render()}
+function render(){let q=questions[idx];document.getElementById('qnum').textContent=`QUESTION ${String(idx+1).padStart(2,'0')} / 15`;document.getElementById('qtext').textContent=q[0];document.getElementById('progress').style.width=((idx)/questions.length*100)+'%';let box=document.getElementById('options');box.innerHTML='';q[1].forEach((o,i)=>{let b=document.createElement('button');b.className='option'+(answers[idx]===i?' selected':'');b.textContent=String.fromCharCode(65+i)+'　'+o[0];b.onclick=()=>{answers[idx]=i;render()};box.appendChild(b)});document.getElementById('prev').style.visibility=idx===0?'hidden':'visible';document.getElementById('next').disabled=answers[idx]===null;document.getElementById('next').textContent=idx===questions.length-1?'查看裁决':'下一题'}
+function prevQ(){if(idx>0){idx--;render()}}
+function nextQ(){if(answers[idx]===null)return;if(idx<questions.length-1){idx++;render()}else showResult()}
+function similarity(a,b){let dot=0,na=0,nb=0;for(let i=0;i<a.length;i++){dot+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}return dot/(Math.sqrt(na)*Math.sqrt(nb)||1)}
+function showResult(){let total=Array(dims.length).fill(0);answers.forEach((choice,qi)=>questions[qi][1][choice][1].forEach((v,i)=>total[i]+=v));let ranked=profiles.map(p=>({p,s:similarity(total,p.v)})).sort((a,b)=>b.s-a.s);let top=ranked[0],second=ranked[1];let percent=Math.round(Math.min(98,Math.max(72,82+(top.s-second.s)*55)));document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('progress').style.width='100%';document.getElementById('rname').textContent=top.p.name;document.getElementById('rportrait').src='portraits/'+portraitFiles[top.p.name];document.getElementById('rportrait').alt=top.p.name+' 立绘';document.getElementById('rsubtitle').textContent=top.p.tag;document.getElementById('rdesc').textContent=top.p.desc;document.getElementById('rdetail').textContent=top.p.detail;document.getElementById('matchbar').style.width=percent+'%';document.getElementById('matchtext').textContent=`综合匹配指数 ${percent}% · 次高匹配：${second.p.name}`;let sorted=dims.map((d,i)=>({d,v:total[i]})).sort((a,b)=>b.v-a.v);document.getElementById('traits').innerHTML=`<div class="stat"><b>主要优势</b><span>${top.p.good}</span></div><div class="stat"><b>需要留意</b><span>${top.p.challenge}</span></div><div class="stat"><b>最突出倾向</b><span>${sorted[0].d} · ${sorted[1].d}</span></div><div class="stat"><b>性格侧写</b><span>${sorted[0].d}与${sorted[1].d}共同构成你的主要特征</span></div>`}
+function restart(){answers=Array(questions.length).fill(null);idx=0;document.getElementById('result').classList.add('hidden');document.getElementById('home').classList.remove('hidden');document.getElementById('progress').style.width='0%'}
+</script>
+</body>
+</html>
