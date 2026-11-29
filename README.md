@@ -1,0 +1,1 @@
+# majosaba-test
