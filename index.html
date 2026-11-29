@@ -315,6 +315,76 @@ body:after{background:radial-gradient(ellipse at center,transparent 35%,#030207b
 .pink-word{color:#e7a0bd;text-shadow:0 0 10px #d77c9b55}
 @media(max-width:560px){.wrap{width:94vw;padding-top:20px}.title-stage{padding:30px 10px 26px}.title-stage:before{font-size:30px;left:0;top:0}.title-stage:after{font-size:30px;right:0}.title-stage h1{font-size:clamp(39px,11vw,58px);letter-spacing:.13em}.title-stage .subtitle{font-size:12px;letter-spacing:.12em}#home .panel{transform:none;padding:30px 23px}.option:nth-child(even){transform:none}.option:hover{transform:translateX(3px)}.portrait-frame{height:58vh;min-height:300px}.stats{grid-template-columns:1fr}.stat:nth-child(even){transform:none}}
 
+
+/* Cover-inspired opening scene: use the game's official Steam header artwork */
+#home .title-stage{
+  min-height:clamp(260px,39vw,410px);
+  max-width:100%;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:42px 22px 36px;
+  margin:0 auto 20px;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    linear-gradient(90deg,rgba(8,7,13,.18),rgba(8,7,13,.48) 48%,rgba(8,7,13,.18)),
+    linear-gradient(0deg,rgba(8,7,13,.72),rgba(8,7,13,.08) 45%,rgba(8,7,13,.25)),
+    url("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3101040/header.jpg") center 42%/cover no-repeat;
+  border-radius:3px 38px 5px 30px;
+  box-shadow:0 22px 60px #0009,0 0 0 1px #b8879a44;
+}
+#home .title-stage:before{
+  content:"✿";left:4%;top:13%;font-size:25px;color:#f0b2cc;
+  text-shadow:0 0 18px #e38eb5;
+}
+#home .title-stage:after{
+  content:"✧";right:6%;top:auto;bottom:13%;font-size:34px;color:#e8b1c7;
+  text-shadow:0 0 18px #e38eb5;
+}
+#home .title-stage .eyebrow{
+  color:#f5c4d8;text-shadow:0 2px 8px #000;
+  background:#160d17a8;padding:7px 14px;border-radius:20px;
+  letter-spacing:.2em;transform:rotate(-1deg);
+}
+#home .title-stage h1{
+  color:#fff2f5;-webkit-text-fill-color:#fff2f5;
+  -webkit-text-stroke:1px #f4d6e3;
+  font-size:clamp(48px,8vw,82px);
+  letter-spacing:.17em;
+  text-shadow:2px 3px 0 #762e4d,0 7px 25px #000,0 0 30px #e28bad66;
+  transform:rotate(-1deg);
+  margin:23px 0 17px;
+}
+#home .title-stage .subtitle{
+  color:#ffe2eb;text-shadow:0 2px 8px #000;
+  background:#170e19a8;padding:8px 17px;border-radius:20px;
+  letter-spacing:.22em;transform:rotate(.7deg);
+}
+#home .title-stage + .rule{display:none}
+#home .panel{
+  margin:0 auto;
+  max-width:720px;
+  transform:rotate(-.2deg);
+  background:linear-gradient(130deg,#21121cF2,#100d15F2);
+  border-color:#80505d;
+}
+@media(max-width:560px){
+  #home .title-stage{
+    min-height:245px;
+    padding:32px 12px 27px;
+    background-position:54% center;
+    border-radius:2px 26px 3px 22px;
+  }
+  #home .title-stage h1{font-size:clamp(39px,11vw,57px);letter-spacing:.12em}
+  #home .title-stage .subtitle{font-size:11px;letter-spacing:.1em}
+  #home .title-stage .eyebrow{font-size:9px}
+  #home .title-stage:before{left:3%;top:9%;font-size:18px}
+  #home .title-stage:after{right:3%;bottom:9%;font-size:24px}
+}
+
 </style>
 </head>
 <body>
