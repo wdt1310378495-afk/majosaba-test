@@ -463,7 +463,31 @@ function render(){let q=questions[idx];document.getElementById('qnum').textConte
 function prevQ(){if(idx>0){idx--;render()}}
 function nextQ(){if(answers[idx]===null)return;if(idx<questions.length-1){idx++;render()}else showResult()}
 function similarity(a,b){let dot=0,na=0,nb=0;for(let i=0;i<a.length;i++){dot+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}return dot/(Math.sqrt(na)*Math.sqrt(nb)||1)}
-function showResult(){let total=Array(dims.length).fill(0);answers.forEach((choice,qi)=>questions[qi][1][choice][1].forEach((v,i)=>total[i]+=v));let ranked=profiles.map(p=>({p,s:similarity(total,p.v)})).sort((a,b)=>b.s-a.s);let top=ranked[0],second=ranked[1];let percent=Math.round(Math.min(98,Math.max(72,82+(top.s-second.s)*55)));document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('progress').style.width='100%';document.getElementById('rname').textContent=top.p.name;document.getElementById('rportrait').src='portraits/'+portraitFiles[top.p.name];document.getElementById('rportrait').alt=top.p.name+' 立绘';document.getElementById('rsubtitle').textContent=top.p.tag;document.getElementById('rdesc').textContent=top.p.desc;document.getElementById('rdetail').textContent=top.p.detail;document.getElementById('matchbar').style.width=percent+'%';document.getElementById('matchtext').textContent=`综合匹配指数 ${percent}% · 次高匹配：${second.p.name}`;let sorted=dims.map((d,i)=>({d,v:total[i]})).sort((a,b)=>b.v-a.v);document.getElementById('traits').innerHTML=`<div class="stat"><b>主要优势</b><span>${top.p.good}</span></div><div class="stat"><b>需要留意</b><span>${top.p.challenge}</span></div><div class="stat"><b>最突出倾向</b><span>${sorted[0].d} · ${sorted[1].d}</span></div><div class="stat"><b>性格侧写</b><span>${sorted[0].d}与${sorted[1].d}共同构成你的主要特征</span></div>`}
+function showResult(){
+  // Compare each answer against that question's option baseline, so universally high-scoring traits do not dominate.
+  let signal=Array(dims.length).fill(0),total=Array(dims.length).fill(0);
+  answers.forEach((choice,qi)=>{
+    const opts=questions[qi][1],chosen=opts[choice][1];
+    chosen.forEach((v,i)=>total[i]+=v);
+    const mean=Array(dims.length).fill(0);
+    opts.forEach(o=>o[1].forEach((v,i)=>mean[i]+=v/opts.length));
+    chosen.forEach((v,i)=>signal[i]+=v-mean[i]);
+  });
+  const centered=p=>{const m=p.v.reduce((a,b)=>a+b,0)/p.v.length;return p.v.map(v=>v-m)};
+  const cosine=(a,b)=>{let dot=0,na=0,nb=0;for(let i=0;i<a.length;i++){dot+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}return dot/(Math.sqrt(na*nb)||1)};
+  // Tiny answer-sequence tie breaker prevents a near-perfect tie from always falling to the first listed profile.
+  const seed=answers.reduce((n,v,i)=>(n*31+(v+1)*(i+7))>>>0,17);
+  const ranked=profiles.map((p,i)=>({p,s:cosine(signal,centered(p))+(Math.sin(seed*(i+1)*.00017)*0.00001)})).sort((a,b)=>b.s-a.s);
+  const top=ranked[0],second=ranked[1];
+  const spread=Math.max(0,top.s-second.s);
+  const percent=Math.round(Math.min(96,Math.max(58,68+spread*48)));
+  document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('progress').style.width='100%';
+  document.getElementById('rname').textContent=top.p.name;document.getElementById('rportrait').src='portraits/'+portraitFiles[top.p.name];document.getElementById('rportrait').alt=top.p.name+' 立绘';
+  document.getElementById('rsubtitle').textContent=top.p.tag;document.getElementById('rdesc').textContent=top.p.desc;document.getElementById('rdetail').textContent=top.p.detail;
+  document.getElementById('matchbar').style.width=percent+'%';document.getElementById('matchtext').textContent=`综合匹配指数 ${percent}% · 次高匹配：${second.p.name}`;
+  let sorted=dims.map((d,i)=>({d,v:signal[i]})).sort((a,b)=>b.v-a.v);
+  document.getElementById('traits').innerHTML=`<div class="stat"><b>主要优势</b><span>${top.p.good}</span></div><div class="stat"><b>需要留意</b><span>${top.p.challenge}</span></div><div class="stat"><b>最突出倾向</b><span>${sorted[0].d} · ${sorted[1].d}</span></div><div class="stat"><b>性格侧写</b><span>${sorted[0].d}与${sorted[1].d}共同构成你的主要特征</span></div>`;
+}
 function restart(){answers=Array(questions.length).fill(null);idx=0;document.getElementById('result').classList.add('hidden');document.getElementById('home').classList.remove('hidden');document.getElementById('progress').style.width='0%'}
 </script>
 </body>
