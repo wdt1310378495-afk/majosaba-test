@@ -424,6 +424,21 @@ body:after{z-index:0;background:radial-gradient(ellipse at center,rgba(10,7,13,.
   #home .title-stage{min-height:215px}
 }
 
+
+/* Homepage: keep only the concise intro panel shown in the reference */
+#home{padding-top:clamp(18px,4vh,42px)}
+#home .panel{
+  max-width:760px;min-height:370px;display:flex;flex-direction:column;
+  justify-content:center;padding:clamp(34px,6vw,58px);transform:none;
+}
+#home .intro{max-width:620px;line-height:2.15}
+#home .btn{margin-top:32px}
+#home .note{margin-top:18px}
+@media(max-width:560px){
+  #home{padding-top:12px}
+  #home .panel{min-height:340px;padding:34px 24px}
+}
+
 </style>
 </head>
 <body>
@@ -432,13 +447,6 @@ body:after{z-index:0;background:radial-gradient(ellipse at center,rgba(10,7,13,.
   <div class="top"><span>人格档案 · 013</span></div>
   <main>
     <section id="home">
-      <div class="title-stage">
-        <div class="eyebrow">魔女裁决 · 人格测试</div>
-        <h1>魔女裁决</h1>
-        <div class="subtitle">十三种灵魂 · 一份人格侧写</div>
-        
-      </div>
-      <div class="rule"></div>
       <div class="panel">
         <p class="intro">二十个关于日常选择的问题，将从你的处事方式、人际关系、情绪反应与内在动机出发，寻找与你性格最接近的少女。<br>这里没有标准答案，也不需要刻意表现得更好。<br><span style="color:var(--gold)">请相信第一反应。</span></p>
         <button class="btn" onclick="startQuiz()">开始测试</button>
