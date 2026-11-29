@@ -439,6 +439,26 @@ body:after{z-index:0;background:radial-gradient(ellipse at center,rgba(10,7,13,.
   #home .panel{min-height:340px;padding:34px 24px}
 }
 
+
+/* Result portraits: crop full-body artwork into a clean half-body composition */
+#result .portrait-frame{
+  width:min(470px,94%);
+  height:min(62vh,570px);
+  min-height:340px;
+  overflow:hidden;
+  border-radius:46% 46% 14px 14px / 18% 18% 8px 8px;
+}
+#result .portrait-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 16%;
+  filter:drop-shadow(0 12px 22px #0009);
+}
+@media(max-width:560px){
+  #result .portrait-frame{width:100%;height:56vh;min-height:300px;}
+  #result .portrait-frame img{object-position:center 14%;}
+}
 </style>
 </head>
 <body>
